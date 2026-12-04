@@ -5,7 +5,7 @@ Bu hujjat mashhur mobil video muharrirlarda (CapCut va shu kabilar) uchraydigan
 olinadi: ikonkalar, nomlar, logotip, ranglar, shablon/effekt kutubxonalari,
 musiqa va kod ko'chirilmaydi. Fevapp o'z dizayni bilan, bepul va **oflayn** qoladi.
 
-Oxirgi yangilanish: 2026-11-25.
+Oxirgi yangilanish: 2026-12-04.
 
 Belgilar: ✅ bor · 🟡 qisman · ⬜ yo'q · ✖ rejada yo'q (internet yoki to'lov talab qiladi)
 
@@ -21,7 +21,7 @@ Qiyinlik: **O** — oson (1 kun), **O'** — o'rtacha, **Q** — qiyin (alohida 
 | Klipni almashtirish (replace) | ✅ | — | Joyi, uzunligi, ovozi, filtri, o'tishi saqlanadi |
 | Kadrni muzlatish (freeze frame) | ✅ | — | 3 s lik kadr, filtr va qirqish saqlanadi |
 | Kesish/aylantirish/ko'zgu (crop, rotate, flip) | ✅ | — | Nisbat chiplari, chetlar, 90° burish, ko'zgu |
-| Tezlik (doimiy) | 🟡 | — | 0.25×–4×; boshqalarda 0.1×–100× |
+| Tezlik (doimiy) | ✅ | — | 0.1×–10×, logarifmik slayder (preview 8× gacha ko'rsatadi, eksport — to'liq) |
 | Tezlik egri chizig'i (speed curve) | ⬜ | O' | `SpeedProvider` vaqtga qarab |
 | Silliq slow-motion (optical flow) | ⬜ | Q | Kadr interpolyatsiyasi — og'ir |
 | Teskari (reverse) | ⬜ | Q | Videoni teskari qayta kodlash kerak |
@@ -43,7 +43,7 @@ Qiyinlik: **O** — oson (1 kun), **O'** — o'rtacha, **Q** — qiyin (alohida 
 |---|---|---|---|
 | Matn, rang, o'lcham, fon, qalin, shrift turi | ✅ | — | |
 | Preview'da surish/kattalashtirish | ✅ | — | |
-| Kirish/chiqish animatsiyalari | 🟡 | O | 3 tasi bor; ko'paytirish oson |
+| Kirish/chiqish animatsiyalari | ✅ | — | 10 ta: paydo bo'lish, kattalashish, pastdan/tepadan/yondan, kichrayish, aylanish, sakrash, yozuv mashinkasi |
 | Kontur (stroke): rang va qalinlik | ✅ | — | Soya avtomatik (fon yo'q bo'lsa) |
 | Shriftlar | 🟡 | O | 7 ta: Oddiy, Manrope (OFL, ilova ichida), Serif, Mono, Kursiv, Erkin, Ixcham (telefonning o'zidan). Ko'proq OFL shrift qo'shish mumkin |
 | Matn → ovoz (TTS) | ⬜ | O' | Android'ning oflayn TTS dvigateli bilan |
@@ -67,7 +67,7 @@ Qiyinlik: **O** — oson (1 kun), **O'** — o'rtacha, **Q** — qiyin (alohida 
 
 | Funksiya | Fevapp | Qiyinlik | Izoh |
 |---|---|---|---|
-| Filtrlar (tayyor ko'rinishlar) | 🟡 | O | 7 ta; ko'paytirish oson |
+| Filtrlar (tayyor ko'rinishlar) | ✅ | — | 12 ta (Sepiya, Eski film, Drama, Kino, Tiniq qo'shildi) |
 | Yorug'lik, kontrast, to'yinganlik, iliqlik | ✅ | — | |
 | HSL, egri chiziqlar, o'tkirlik, vinyetka | ⬜ | O' | GL shader (eksport) + preview yaqinlashuvi |
 | Effektlar (glitch, blur, zoom va h.k.) | ⬜ | O' | Har biri alohida shader |
@@ -81,7 +81,7 @@ Qiyinlik: **O** — oson (1 kun), **O'** — o'rtacha, **Q** — qiyin (alohida 
 |---|---|---|---|
 | Rasm ichida rasm (PiP) | ✅ | — | Ovozsiz |
 | Aralashtirish rejimlari (blend: screen, multiply…) | ⬜ | O' | Compositor sozlamalari / shader |
-| Niqob (mask: doira, yumaloq burchak, yarim, teskari) | ✅ | — | Ustki qatlam uchun; yumshoq chet (feather) — keyin |
+| Niqob (mask: doira, yumaloq burchak, yarim, teskari) | ✅ | — | Ustki qatlam uchun; yumshoq chet (feather) sozlanadi |
 | Chroma key (yashil fon) | ✅ | — | Ustki qatlam uchun; preview Android 13+ da |
 | Fonni avtomatik olib tashlash | ⬜ | Q | 4-bosqich: MediaPipe segmentatsiya |
 | Harakatni kuzatish (motion tracking) | ⬜ | Q | |
@@ -91,7 +91,7 @@ Qiyinlik: **O** — oson (1 kun), **O'** — o'rtacha, **Q** — qiyin (alohida 
 | Funksiya | Fevapp | Qiyinlik | Izoh |
 |---|---|---|---|
 | Matn va overlay: joy, o'lcham, shaffoflik | ✅ | — | |
-| Burilish (rotation) | ⬜ | O | Mexanizm tayyor |
+| Burilish (rotation) | ✅ | — | Matn va overlay, ±180° slayder |
 | Asosiy klip: zoom/pan | ⬜ | O' | Preview'da TextureView matritsasi |
 | Ovoz balandligi keyframe'lari | ⬜ | O' | |
 
@@ -101,7 +101,8 @@ Qiyinlik: **O** — oson (1 kun), **O'** — o'rtacha, **Q** — qiyin (alohida 
 |---|---|---|---|
 | 720p/1080p, 30/60 fps, galereya, ulashish | ✅ | — | |
 | Fonda eksport (bildirishnoma bilan) | ✅ | — | |
-| 2K/4K, bitreyt tanlash | ⬜ | O | Qurilma kodeki imkoniyatiga qarab |
+| 2K/4K | ✅ | — | 1440p va 2160p (qurilma kodeki qo'llasa) |
+| Bitreyt tanlash | ⬜ | O | |
 | GIF / faqat audio eksport | ⬜ | O' | |
 
 ## 9. Rejaga kirmaydiganlar
@@ -116,7 +117,7 @@ Qiyinlik: **O** — oson (1 kun), **O'** — o'rtacha, **Q** — qiyin (alohida 
 
 1. ✅ Kesish/aylantirish/ko'zgu
 2. ✅ Kadrni muzlatish va klipni almashtirish
-3. ✅ Matn konturi + shriftlar (yana animatsiyalar — keyin)
+3. ✅ Matn konturi + shriftlar + 10 ta animatsiya
 4. **Klip kirish/chiqish animatsiyalari** va **asosiy klip zoom keyframe'lari**
 5. ✅ Ovoz o'zgartirgich (audio tezligi — keyin)
 6. ✅ Chroma key va niqob
