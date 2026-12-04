@@ -42,6 +42,7 @@ internal class KeyingEffect(private val keying: OverlayKeying) : GlEffect {
                 program.setFloatUniform("uSim", keying.strength * 0.5f)
                 program.setIntUniform("uMask", keying.mask.ordinal)
                 program.setIntUniform("uInvert", if (keying.invert) 1 else 0)
+                program.setFloatUniform("uFeather", keying.feather)
                 program.bindAttributesAndUniforms()
                 GLES20.glDrawArrays(GLES20.GL_TRIANGLE_STRIP, 0, 4)
             } catch (e: GlUtil.GlException) {
@@ -74,6 +75,7 @@ internal class KeyingEffect(private val keying: OverlayKeying) : GlEffect {
             uniform float uSim;
             uniform int uMask;
             uniform int uInvert;
+            uniform float uFeather;
             varying vec2 vUv;
             vec2 chroma(vec3 c) {
                 return vec2(-0.1687 * c.r - 0.3313 * c.g + 0.5 * c.b, 0.5 * c.r - 0.4187 * c.g - 0.0813 * c.b);
@@ -88,15 +90,15 @@ internal class KeyingEffect(private val keying: OverlayKeying) : GlEffect {
                 float m = 1.0;
                 if (uMask == 1) {
                     vec2 q = (vUv - 0.5) * 2.0;
-                    m = 1.0 - smoothstep(0.96, 1.0, dot(q, q));
+                    m = 1.0 - smoothstep(1.0 - 2.0 * max(uFeather, 0.002), 1.0, dot(q, q));
                 } else if (uMask == 2) {
                     vec2 q = abs(vUv - 0.5) - (0.5 - 0.18);
                     float dd = length(max(q, 0.0)) - 0.18;
-                    m = 1.0 - smoothstep(-0.01, 0.0, dd);
+                    m = 1.0 - smoothstep(-max(uFeather, 0.002), 0.0, dd);
                 } else if (uMask == 3) {
-                    m = step(vUv.x, 0.5);
+                    m = 1.0 - smoothstep(0.5 - max(uFeather, 0.002), 0.5 + max(uFeather, 0.002), vUv.x);
                 } else if (uMask == 4) {
-                    m = step(0.5, vUv.y);
+                    m = smoothstep(0.5 - max(uFeather, 0.002), 0.5 + max(uFeather, 0.002), vUv.y);
                 }
                 if (uInvert == 1 && uMask != 0) m = 1.0 - m;
                 gl_FragColor = vec4(c.rgb, a * m);

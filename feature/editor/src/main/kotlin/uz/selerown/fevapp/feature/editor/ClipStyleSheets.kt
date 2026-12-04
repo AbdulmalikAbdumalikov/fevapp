@@ -39,9 +39,11 @@ import uz.selerown.fevapp.core.model.OverlayKeying
 import uz.selerown.fevapp.core.designsystem.component.FevSecondaryButton
 import uz.selerown.fevapp.core.model.TransitionType
 import kotlin.math.abs
+import kotlin.math.exp
+import kotlin.math.ln
 import kotlin.math.roundToInt
 
-private val SpeedPresets = listOf(0.25f, 0.5f, 1f, 1.5f, 2f, 3f, 4f)
+private val SpeedPresets = listOf(0.1f, 0.25f, 0.5f, 1f, 2f, 3f, 5f, 10f)
 
 /** Constant speed of the selected video clip. */
 @OptIn(ExperimentalLayoutApi::class)
@@ -69,10 +71,16 @@ internal fun SpeedSheet(clip: Clip, onDismiss: () -> Unit, onApply: (Float) -> U
                 color = c.textSecondary,
             )
         }
+        // Logarithmic: the middle of the slider is 1×, so 0.1× and 10× are equally reachable.
+        val span = ln(Clip.MAX_SPEED / Clip.MIN_SPEED)
         Slider(
-            value = speed,
-            onValueChange = { speed = (it * 20).roundToInt() / 20f }, // 0.05 steps
-            valueRange = Clip.MIN_SPEED..Clip.MAX_SPEED,
+            value = ln(speed / Clip.MIN_SPEED) / span,
+            onValueChange = { p ->
+                val raw = Clip.MIN_SPEED * exp(p * span)
+                speed = if (raw < 1f) (raw * 20).roundToInt() / 20f else (raw * 10).roundToInt() / 10f
+                speed = speed.coerceIn(Clip.MIN_SPEED, Clip.MAX_SPEED)
+            },
+            valueRange = 0f..1f,
             colors = SliderDefaults.colors(thumbColor = c.accent, activeTrackColor = c.accent),
         )
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -102,6 +110,11 @@ private val Looks = listOf(
     ClipLook.COOL to R.string.look_cool,
     ClipLook.VIVID to R.string.look_vivid,
     ClipLook.FADED to R.string.look_faded,
+    ClipLook.SEPIA to R.string.look_sepia,
+    ClipLook.VINTAGE to R.string.look_vintage,
+    ClipLook.DRAMA to R.string.look_drama,
+    ClipLook.CINEMA to R.string.look_cinema,
+    ClipLook.FRESH to R.string.look_fresh,
 )
 
 /**
@@ -259,16 +272,23 @@ internal fun OverlaySheet(
 }
 
 @Composable
-private fun FractionSlider(@StringRes label: Int, value: Float, range: ClosedFloatingPointRange<Float>, onChange: (Float) -> Unit) {
+private fun FractionSlider(
+    @StringRes label: Int,
+    value: Float,
+    range: ClosedFloatingPointRange<Float>,
+    degrees: Boolean = false,
+    onChange: (Float) -> Unit,
+) {
     val c = FevTheme.colors
     Column(Modifier.padding(top = 8.dp)) {
         Row {
             Text(stringResource(label), style = MaterialTheme.typography.titleSmall, color = c.textSecondary, modifier = Modifier.weight(1f))
-            Text(stringResource(R.string.value_percent, (value * 100).roundToInt()), style = MaterialTheme.typography.titleSmall, color = c.textPrimary)
+            val shown = if (degrees) stringResource(R.string.value_degrees, value.roundToInt()) else stringResource(R.string.value_percent, (value * 100).roundToInt())
+            Text(shown, style = MaterialTheme.typography.titleSmall, color = c.textPrimary)
         }
         Slider(
             value = value,
-            onValueChange = { onChange((it * 100).roundToInt() / 100f) },
+            onValueChange = { onChange(if (degrees) it.roundToInt().toFloat() else (it * 100).roundToInt() / 100f) },
             valueRange = range,
             colors = SliderDefaults.colors(thumbColor = c.accent, activeTrackColor = c.accent),
         )
@@ -286,19 +306,20 @@ internal fun KeyframeSheet(
     count: Int,
     hasHere: Boolean,
     onDismiss: () -> Unit,
-    onSave: (x: Float, y: Float, scale: Float, alpha: Float) -> Unit,
+    onSave: (x: Float, y: Float, scale: Float, alpha: Float, rotation: Float) -> Unit,
     onDelete: () -> Unit,
 ) {
     var x by remember { mutableFloatStateOf(state.x) }
     var y by remember { mutableFloatStateOf(state.y) }
     var scale by remember { mutableFloatStateOf(state.scale.coerceIn(scaleRange)) }
     var alpha by remember { mutableFloatStateOf(state.alpha) }
+    var rotation by remember { mutableFloatStateOf(state.rotation.coerceIn(-180f, 180f)) }
     FevToolSheet(
         title = stringResource(R.string.tool_keyframe),
         closeLabel = stringResource(R.string.sheet_close),
         applyLabel = stringResource(R.string.sheet_apply),
         onDismiss = onDismiss,
-        onApply = { onSave(x, y, scale, alpha) },
+        onApply = { onSave(x, y, scale, alpha, rotation) },
     ) {
         Text(
             stringResource(if (hasHere) R.string.keyframe_here else R.string.keyframe_new, count),
@@ -309,8 +330,9 @@ internal fun KeyframeSheet(
         FractionSlider(R.string.overlay_x, x, 0f..1f) { x = it }
         FractionSlider(R.string.overlay_y, y, 0f..1f) { y = it }
         FractionSlider(R.string.keyframe_opacity, alpha, 0f..1f) { alpha = it }
+        FractionSlider(R.string.keyframe_rotation, rotation, -180f..180f, degrees = true) { rotation = it }
         Column(Modifier.padding(top = 12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            FevPrimaryButton(stringResource(R.string.keyframe_save), { onSave(x, y, scale, alpha) }, Modifier.fillMaxWidth())
+            FevPrimaryButton(stringResource(R.string.keyframe_save), { onSave(x, y, scale, alpha, rotation) }, Modifier.fillMaxWidth())
             if (hasHere) FevSecondaryButton(stringResource(R.string.keyframe_delete), onDelete, Modifier.fillMaxWidth())
         }
         Text(
@@ -440,6 +462,7 @@ internal fun KeyingSheet(current: OverlayKeying, onDismiss: () -> Unit, onApply:
             }
             if (k.mask != MaskShape.NONE) {
                 ChoiceChip(stringResource(R.string.mask_invert), k.invert) { k = k.copy(invert = !k.invert) }
+                FractionSlider(R.string.mask_feather, k.feather, 0f..0.3f) { k = k.copy(feather = it) }
             }
             Text(
                 stringResource(R.string.keying_hint),

@@ -32,6 +32,7 @@ internal class OverlayCompositor(private val overlays: List<OverlayClip>) : Vide
             // Frame anchors are in NDC: x -1..1 left to right, y -1..1 bottom to top.
             .setBackgroundFrameAnchor(k.x * 2f - 1f, 1f - k.y * 2f)
             .setScale(s, s)
+            .setRotationDegrees(-k.rotation) // Media3 turns counter-clockwise
             .setAlphaScale(if (visible) k.alpha else 0f)
             .build()
     }

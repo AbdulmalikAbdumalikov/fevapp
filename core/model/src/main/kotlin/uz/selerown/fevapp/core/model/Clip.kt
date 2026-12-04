@@ -66,8 +66,8 @@ data class Clip(
         const val MIN_TRANSITION_US: Long = 200_000L
         const val MAX_TRANSITION_US: Long = 1_500_000L
 
-        const val MIN_SPEED = 0.25f
-        const val MAX_SPEED = 4f
+        const val MIN_SPEED = 0.1f
+        const val MAX_SPEED = 10f
     }
 }
 
@@ -86,7 +86,7 @@ data class MediaSource(
 
 /** Ready-made color looks. Original names and values (not copied from any app). */
 @Serializable
-enum class ClipLook { NONE, MONO, NOIR, WARM, COOL, VIVID, FADED }
+enum class ClipLook { NONE, MONO, NOIR, WARM, COOL, VIVID, FADED, SEPIA, VINTAGE, DRAMA, CINEMA, FRESH }
 
 /** Manual color adjustments, each in -1..1 (0 = unchanged). */
 @Serializable

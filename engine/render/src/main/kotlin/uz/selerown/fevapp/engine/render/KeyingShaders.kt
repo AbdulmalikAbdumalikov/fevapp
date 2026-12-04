@@ -14,6 +14,7 @@ object KeyingShaders {
         uniform int chroma;
         uniform int mask;
         uniform int invertMask;
+        uniform float feather;
         float2 cbcr(float3 c) {
             return float2(-0.1687 * c.r - 0.3313 * c.g + 0.5 * c.b, 0.5 * c.r - 0.4187 * c.g - 0.0813 * c.b);
         }
@@ -28,15 +29,15 @@ object KeyingShaders {
             float m = 1.0;
             if (mask == 1) {
                 float2 q = (uv - 0.5) * 2.0;
-                m = 1.0 - smoothstep(0.96, 1.0, dot(q, q));
+                m = 1.0 - smoothstep(1.0 - 2.0 * max(feather, 0.002), 1.0, dot(q, q));
             } else if (mask == 2) {
                 float2 q = abs(uv - 0.5) - (0.5 - 0.18);
                 float dd = length(max(q, 0.0)) - 0.18;
-                m = 1.0 - smoothstep(-0.01, 0.0, dd);
+                m = 1.0 - smoothstep(-max(feather, 0.002), 0.0, dd);
             } else if (mask == 3) {
-                m = step(uv.x, 0.5);
+                m = 1.0 - smoothstep(0.5 - max(feather, 0.002), 0.5 + max(feather, 0.002), uv.x);
             } else if (mask == 4) {
-                m = step(uv.y, 0.5);
+                m = 1.0 - smoothstep(0.5 - max(feather, 0.002), 0.5 + max(feather, 0.002), uv.y);
             }
             if (invertMask == 1 && mask != 0) m = 1.0 - m;
             return c * half(a * m);

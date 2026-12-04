@@ -58,7 +58,7 @@ internal fun ToolSheet(
     onSetVoice: (VoiceEffect) -> Unit,
     onSetKeying: (OverlayKeying) -> Unit,
     positionUs: Long,
-    onSaveKeyframe: (x: Float, y: Float, scale: Float, alpha: Float) -> Unit,
+    onSaveKeyframe: (x: Float, y: Float, scale: Float, alpha: Float, rotation: Float) -> Unit,
     onDeleteKeyframe: () -> Unit,
 ) {
     val selectedClip = project?.mainTrack?.clips?.firstOrNull { it.id == selection?.id }

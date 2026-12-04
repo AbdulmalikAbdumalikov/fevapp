@@ -92,6 +92,12 @@
     <string name="anim_fade">Asta paydo boʻlish</string>
     <string name="anim_pop">Kattalashib chiqish</string>
     <string name="anim_slide">Pastdan chiqish</string>
+    <string name="anim_slide_down">Tepadan tushish</string>
+    <string name="anim_slide_left">Yondan kirish</string>
+    <string name="anim_zoom_out">Kichrayib tushish</string>
+    <string name="anim_spin">Aylanib chiqish</string>
+    <string name="anim_bounce">Sakrab chiqish</string>
+    <string name="anim_typewriter">Yozuv mashinkasi</string>
     <string name="text_position">Joylashuv (yoki matnni videoda barmoq bilan suring)</string>
     <string name="position_top">Tepa</string>
     <string name="position_middle">Oʻrta</string>
@@ -121,6 +127,12 @@
     <string name="look_cool">Sovuq</string>
     <string name="look_vivid">Yorqin</string>
     <string name="look_faded">Xira</string>
+    <string name="look_sepia">Sepiya</string>
+    <string name="look_vintage">Eski film</string>
+    <string name="look_drama">Drama</string>
+    <string name="look_cinema">Kino</string>
+    <string name="look_fresh">Tiniq</string>
+    <string name="mask_feather">Yumshoq chet</string>
     <string name="adjust_brightness">Yorugʻlik</string>
     <string name="adjust_contrast">Kontrast</string>
     <string name="adjust_saturation">Toʻyinganlik</string>
@@ -157,6 +169,8 @@
     <string name="keyframe_here">Shu joyda kalit kadr bor (jami: %1$d). Qiymatlarni oʻzgartirib saqlang.</string>
     <string name="keyframe_new">Shu joyga yangi kalit kadr qoʻshiladi (hozir jami: %1$d).</string>
     <string name="keyframe_opacity">Shaffoflik (koʻrinish)</string>
+    <string name="keyframe_rotation">Burilish</string>
+    <string name="value_degrees">%1$d°</string>
     <string name="keyframe_save">Kalit kadrni saqlash</string>
     <string name="keyframe_delete">Shu kalit kadrni oʻchirish</string>
     <string name="keyframe_hint">Oʻynatgich chizigʻini boshqa joyga surib, yana kalit kadr qoʻshing — element ular orasida silliq harakatlanadi. Kalit kadr boʻlsa, videoda surish ham shu joydagi kalit kadrni oʻzgartiradi.</string>

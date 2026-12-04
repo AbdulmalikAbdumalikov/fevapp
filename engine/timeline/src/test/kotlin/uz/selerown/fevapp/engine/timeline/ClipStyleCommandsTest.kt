@@ -22,10 +22,10 @@ class ClipStyleCommandsTest {
 
     @Test
     fun `speed is clamped and photos are ignored`() {
-        val fast = SetClipSpeedCommand("a", 10f).apply(sampleProject())
-        assertEquals(4f, fast.mainTrack.clips[0].speed)
+        val fast = SetClipSpeedCommand("a", 50f).apply(sampleProject())
+        assertEquals(10f, fast.mainTrack.clips[0].speed)
         val slow = SetClipSpeedCommand("a", 0.01f).apply(sampleProject())
-        assertEquals(0.25f, slow.mainTrack.clips[0].speed)
+        assertEquals(0.1f, slow.mainTrack.clips[0].speed)
         val photo = sampleProject().updateMainTrack { t ->
             t.copy(clips = t.clips.mapIndexed { i, c -> if (i == 0) c.copy(source = c.source.copy(type = MediaType.IMAGE)) else c })
         }

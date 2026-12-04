@@ -46,6 +46,11 @@ object ColorMath {
         ClipLook.COOL -> listOf(scale(0.90f, 1.0f, 1.12f))
         ClipLook.VIVID -> listOf(saturation(0.35f), contrast(0.15f))
         ClipLook.FADED -> listOf(contrast(-0.25f), saturation(-0.35f), brightness(0.06f))
+        ClipLook.SEPIA -> listOf(saturation(-1f), scale(1.07f, 0.94f, 0.75f), brightness(0.03f))
+        ClipLook.VINTAGE -> listOf(contrast(-0.15f), saturation(-0.2f), scale(1.08f, 1.0f, 0.85f), brightness(0.04f))
+        ClipLook.DRAMA -> listOf(contrast(0.45f), saturation(-0.15f), brightness(-0.04f))
+        ClipLook.CINEMA -> listOf(contrast(0.2f), scale(1.06f, 0.98f, 0.94f), saturation(0.08f))
+        ClipLook.FRESH -> listOf(saturation(0.2f), scale(0.96f, 1.03f, 1.06f), brightness(0.03f))
     }
 
     private fun adjust(a: ColorAdjust): List<FloatArray> = buildList {

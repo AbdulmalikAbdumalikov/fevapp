@@ -23,6 +23,7 @@ class SetTextKeyframeCommand(
             y = keyframe.y.coerceIn(0f, 1f),
             scale = keyframe.scale.coerceIn(TextStyle.MIN_SIZE, TextStyle.MAX_SIZE),
             alpha = keyframe.alpha.coerceIn(0f, 1f),
+            rotation = keyframe.rotation.coerceIn(-MAX_ROTATION, MAX_ROTATION),
         )
         clip.copy(keyframes = KeyframeMath.upsert(clip.keyframes, k))
     }
@@ -48,6 +49,7 @@ class SetOverlayKeyframeCommand(
             y = keyframe.y.coerceIn(0f, 1f),
             scale = keyframe.scale.coerceIn(OverlayClip.MIN_SCALE, OverlayClip.MAX_SCALE),
             alpha = keyframe.alpha.coerceIn(0f, 1f),
+            rotation = keyframe.rotation.coerceIn(-MAX_ROTATION, MAX_ROTATION),
         )
         clip.copy(keyframes = KeyframeMath.upsert(clip.keyframes, k))
     }
@@ -77,3 +79,6 @@ private fun Project.updateOverlayClip(id: String, transform: (OverlayClip) -> Ov
     if (updated == overlayClips[index]) return this
     return copy(overlayClips = overlayClips.toMutableList().apply { set(index, updated) })
 }
+
+/** Keyframe rotation limit in degrees (two full turns each way). */
+const val MAX_ROTATION = 720f

@@ -233,7 +233,7 @@ private fun TextLayer(
         val fitsWidth = ratio > maxWidth / maxHeight
         val width = if (fitsWidth) maxWidth else maxHeight * ratio
         val height = if (fitsWidth) maxWidth / ratio else maxHeight
-        Canvas(Modifier.align(Alignment.Center).size(width, height)) {
+        Canvas(Modifier.align(Alignment.Center).size(width, height).clipToBounds()) {
             drawIntoCanvas { TextRenderer.draw(it.nativeCanvas, size.width.toInt(), size.height.toInt(), visible, positionUs) }
         }
     }
@@ -261,7 +261,7 @@ private fun BoxScope.OverlayLayer(
         project.overlayClips.filter { it.isVisibleAt(positionUs) || draft?.id == it.id }.forEach { clip ->
             val player = players[clip.id] ?: return@forEach
             val state = if (draft?.id == clip.id) {
-                Keyframe(0, draft.x, draft.y, draft.size, clip.stateAt(positionUs).alpha)
+                clip.stateAt(positionUs).let { Keyframe(0, draft.x, draft.y, draft.size, it.alpha, it.rotation) }
             } else {
                 clip.stateAt(positionUs)
             }
@@ -271,7 +271,7 @@ private fun BoxScope.OverlayLayer(
                     Modifier
                         .offset { IntOffset(rect.left.roundToInt(), rect.top.roundToInt()) }
                         .size(with(density) { rect.width().toDp() }, with(density) { rect.height().toDp() })
-                        .alpha(state.alpha)
+                        .graphicsLayer { alpha = state.alpha; rotationZ = state.rotation }
                         .keying(clip.keying)
                         .then(if (clip.id == selectedId) Modifier.border(2.dp, c.accent) else Modifier),
                 ) {
@@ -493,6 +493,7 @@ private fun Modifier.keying(keying: OverlayKeying): Modifier {
                 setIntUniform("chroma", if (keying.chroma) 1 else 0)
                 setIntUniform("mask", keying.mask.ordinal)
                 setIntUniform("invertMask", if (keying.invert) 1 else 0)
+                setFloatUniform("feather", keying.feather)
             }
             renderEffect = android.graphics.RenderEffect.createRuntimeShaderEffect(shader, "content").asComposeRenderEffect()
         }

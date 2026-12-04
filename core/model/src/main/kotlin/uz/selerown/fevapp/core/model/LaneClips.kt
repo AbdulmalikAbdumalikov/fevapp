@@ -9,7 +9,7 @@ import kotlinx.serialization.Serializable
 
 /** In/out animation of a text clip (original, simple motions). */
 @Serializable
-enum class TextAnimation { NONE, FADE, POP, SLIDE_UP }
+enum class TextAnimation { NONE, FADE, POP, SLIDE_UP, SLIDE_DOWN, SLIDE_LEFT, ZOOM_OUT, SPIN, BOUNCE, TYPEWRITER }
 
 /**
  * Text fonts, all offline: generic system families, the bundled Manrope
@@ -165,6 +165,8 @@ data class OverlayKeying(
     val strength: Float = 0.35f,
     val mask: MaskShape = MaskShape.NONE,
     val invert: Boolean = false,
+    /** Soft mask edge width, 0 (hard) .. 0.3. */
+    val feather: Float = 0.02f,
 ) {
     val isActive: Boolean
         get() = chroma || mask != MaskShape.NONE

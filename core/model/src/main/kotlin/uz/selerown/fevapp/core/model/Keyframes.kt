@@ -5,7 +5,8 @@ import kotlinx.serialization.Serializable
 /**
  * A stored state of an element at [offsetUs] from the element's start.
  * [x]/[y] are the center (0..1 of the frame), [scale] is the size (text:
- * sizeFraction, overlay: width fraction), [alpha] the opacity (0..1).
+ * sizeFraction, overlay: width fraction), [alpha] the opacity (0..1),
+ * [rotation] clockwise degrees.
  */
 @Serializable
 data class Keyframe(
@@ -14,6 +15,7 @@ data class Keyframe(
     val y: Float,
     val scale: Float,
     val alpha: Float = 1f,
+    val rotation: Float = 0f,
 )
 
 /** Pure keyframe helpers shared by preview, export and commands. */
@@ -37,7 +39,7 @@ object KeyframeMath {
         val raw = (offsetUs - a.offsetUs).toFloat() / (b.offsetUs - a.offsetUs)
         val t = raw * raw * (3 - 2 * raw) // smoothstep
         fun mix(p: Float, q: Float) = p + (q - p) * t
-        return Keyframe(offsetUs, mix(a.x, b.x), mix(a.y, b.y), mix(a.scale, b.scale), mix(a.alpha, b.alpha))
+        return Keyframe(offsetUs, mix(a.x, b.x), mix(a.y, b.y), mix(a.scale, b.scale), mix(a.alpha, b.alpha), mix(a.rotation, b.rotation))
     }
 
     /** Adds [frame], replacing one at (almost) the same time; result is sorted. */

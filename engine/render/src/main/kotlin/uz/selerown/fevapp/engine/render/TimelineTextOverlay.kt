@@ -38,7 +38,8 @@ internal class TimelineTextOverlay(
             val k = if (clip.keyframes.isEmpty()) null else clip.stateAt(timelineUs)
             listOf(
                 clip.id, (m.alpha * 30).toInt(), (m.scale * 30).toInt(), (m.shiftY * 300).toInt(),
-                k?.let { listOf((it.x * 600).toInt(), (it.y * 600).toInt(), (it.scale * 2000).toInt(), (it.alpha * 30).toInt()) },
+                (m.shiftX * 300).toInt(), m.rotation.toInt(), (m.reveal * 200).toInt(),
+                k?.let { listOf((it.x * 600).toInt(), (it.y * 600).toInt(), (it.scale * 2000).toInt(), (it.alpha * 30).toInt(), it.rotation.toInt()) },
             )
         }
         lastBitmap?.let { if (key == lastKey) return it }

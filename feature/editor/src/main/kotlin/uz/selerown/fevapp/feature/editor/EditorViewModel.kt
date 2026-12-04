@@ -330,8 +330,8 @@ class EditorViewModel @Inject constructor(
         if (clip.keyframes.isNotEmpty()) {
             // Animated text: the gesture edits the keyframe at the playhead.
             val offset = (positionUs.value - clip.startUs).coerceIn(0L, clip.durationUs)
-            val alpha = clip.stateAt(positionUs.value).alpha
-            execute(SetTextKeyframeCommand(clip.id, Keyframe(offset, draft.x, draft.y, draft.size, alpha)))
+            val now = clip.stateAt(positionUs.value)
+            execute(SetTextKeyframeCommand(clip.id, Keyframe(offset, draft.x, draft.y, draft.size, now.alpha, now.rotation)))
             return
         }
         val style = clip.style.copy(positionX = draft.x, positionY = draft.y, sizeFraction = draft.size)
@@ -387,8 +387,8 @@ class EditorViewModel @Inject constructor(
         val clip = current?.overlayClips?.firstOrNull { it.id == draft.id } ?: return
         if (clip.keyframes.isNotEmpty()) {
             val offset = (positionUs.value - clip.startUs).coerceIn(0L, clip.durationUs)
-            val alpha = clip.stateAt(positionUs.value).alpha
-            execute(SetOverlayKeyframeCommand(clip.id, Keyframe(offset, draft.x, draft.y, draft.size, alpha)))
+            val now = clip.stateAt(positionUs.value)
+            execute(SetOverlayKeyframeCommand(clip.id, Keyframe(offset, draft.x, draft.y, draft.size, now.alpha, now.rotation)))
             return
         }
         execute(SetOverlayTransformCommand(draft.id, draft.x, draft.y, draft.size))
@@ -410,10 +410,10 @@ class EditorViewModel @Inject constructor(
     }
 
     /** Saves (adds or replaces) the keyframe at the playhead. */
-    fun saveKeyframe(x: Float, y: Float, scale: Float, alpha: Float) {
+    fun saveKeyframe(x: Float, y: Float, scale: Float, alpha: Float, rotation: Float) {
         closeTool()
         val (sel, offset) = keyframeTarget() ?: return message(R.string.msg_playhead_outside)
-        val k = Keyframe(offset, x, y, scale, alpha)
+        val k = Keyframe(offset, x, y, scale, alpha, rotation)
         execute(if (sel.lane == Lane.TEXT) SetTextKeyframeCommand(sel.id, k) else SetOverlayKeyframeCommand(sel.id, k))
     }
 

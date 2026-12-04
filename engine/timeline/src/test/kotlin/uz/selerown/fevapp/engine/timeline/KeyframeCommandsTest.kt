@@ -44,4 +44,13 @@ class KeyframeCommandsTest {
         assertEquals(emptyList(), p.textClips.single().keyframes)
         assertSame(p, DeleteTextKeyframeCommand("t", SEC).apply(p))
     }
+
+    @Test
+    fun `rotation eases between keyframes and is clamped`() {
+        val frames = listOf(Keyframe(0, 0f, 0f, 0.1f, 1f, 0f), Keyframe(SEC, 0f, 0f, 0.1f, 1f, 90f))
+        close(45f, KeyframeMath.at(frames, SEC / 2)!!.rotation)
+        var p = AddTextCommand(TextClip("t", "Salom", SEC, 2 * SEC)).apply(sampleProject())
+        p = SetTextKeyframeCommand("t", Keyframe(0, 0.5f, 0.5f, 0.1f, 1f, 5000f)).apply(p)
+        close(MAX_ROTATION, p.textClips.single().keyframes.single().rotation)
+    }
 }

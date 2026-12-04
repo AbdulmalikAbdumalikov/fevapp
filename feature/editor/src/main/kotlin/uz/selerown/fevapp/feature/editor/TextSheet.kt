@@ -74,6 +74,12 @@ private val Animations = listOf(
     TextAnimation.FADE to R.string.anim_fade,
     TextAnimation.POP to R.string.anim_pop,
     TextAnimation.SLIDE_UP to R.string.anim_slide,
+    TextAnimation.SLIDE_DOWN to R.string.anim_slide_down,
+    TextAnimation.SLIDE_LEFT to R.string.anim_slide_left,
+    TextAnimation.ZOOM_OUT to R.string.anim_zoom_out,
+    TextAnimation.SPIN to R.string.anim_spin,
+    TextAnimation.BOUNCE to R.string.anim_bounce,
+    TextAnimation.TYPEWRITER to R.string.anim_typewriter,
 )
 
 private val Fonts = listOf(

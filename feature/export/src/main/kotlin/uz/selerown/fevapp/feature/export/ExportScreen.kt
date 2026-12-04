@@ -151,7 +151,7 @@ private fun SettingsContent(
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         OptionGroup(
             title = stringResource(R.string.export_quality),
-            options = listOf(720, 1080),
+            options = listOf(720, 1080, 1440, 2160),
             selected = resolution,
             label = { stringResource(R.string.export_resolution_value, it) },
             onSelect = onResolution,
